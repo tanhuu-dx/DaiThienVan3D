@@ -1,0 +1,20 @@
+{
+ "tile": 512,
+ "source": "NASA Earth Observatory — Blue Marble Next Generation (phạm vi công cộng)",
+ "layers": {
+  "day": {
+   "zmax": 4,
+   "regions": [
+    {
+     "box": [
+      100.0,
+      4.0,
+      120.0,
+      24.0
+     ],
+     "zmax": 6
+    }
+   ]
+  }
+ }
+}
