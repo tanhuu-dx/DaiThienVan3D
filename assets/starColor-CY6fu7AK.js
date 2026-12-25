@@ -1,0 +1,1 @@
+import{g as e}from"./three.core-BJW1tNk1.js";function t(t){let n=t/100,r=n<=66?255:329.7*(n-60)**-.133,i=n<=66?99.47*Math.log(n)-161.1:288.1*(n-60)**-.0755,a=n>=66?255:n<=19?0:138.5*Math.log(n-10)-305,o=e=>Math.max(0,Math.min(255,e))/255;return new e(o(r),o(i),o(a))}export{t};

@@ -1,0 +1,26 @@
+{
+  "name": "Đài Thiên Văn",
+  "short_name": "Đài Thiên Văn",
+  "description": "Mô phỏng vũ trụ 3D miễn phí: Trái Đất, Hệ Mặt Trời, Ngân Hà tới mạng vũ trụ; bầu trời nhìn từ Việt Nam; chế độ Học sinh đọc to tiếng Việt.",
+  "lang": "vi",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#060a1a",
+  "theme_color": "#060a1a",
+  "categories": ["education", "science"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Ngắm bầu trời", "url": "./#bau-troi", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Góc Vì sao?", "url": "./#vi-sao", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Chế độ Học sinh", "url": "./#hoc-sinh", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,0 +1,31 @@
+import{An as e,F as t,Lt as n,O as r,T as i,U as a,W as o,c as s,dt as c,et as l,g as u,it as d,jn as f,kt as p,nr as m,o as h,rr as g,rt as _,s as v,xn as y}from"./three.core-BJW1tNk1.js";import{c as b,l as x,n as S,r as C}from"./chunks-D9KyNNbz.js";import{V as w}from"./index-D6gIo2Th.js";var T=100,E=1/1090,D=.315,O=.685,k=.674;function A(e){if(e<.02){let t=92e-6/D,n=e/t;return 2/3*(2-(2-n)*Math.sqrt(1+n))*t**1.5/Math.sqrt(D)*(9.778/k)}return 2/(3*Math.sqrt(O))*Math.asinh(Math.sqrt(O/D)*e**1.5)*9.778/k}async function j(){if(w()||typeof DecompressionStream>`u`)return null;let e=`./structure/`,[t,a]=await Promise.all([fetch(e+`web.json`,{cache:`no-cache`}),fetch(e+`web.bin`)]),s=t.ok?await t.text():``;if(!s.startsWith(`{`)||!a.ok)return null;let c=JSON.parse(s),l=new Uint8Array(await new Response(a.body.pipeThrough(new DecompressionStream(`gzip`))).arrayBuffer());if(l.length!==c.bytes)return null;let u=c.n**3,f=l.length/2,p=[],m=0;for(let e=0;e<c.a.length;e++){let t=new Uint16Array(u*4);for(let n=0;n<4;n++){let i=n<3?c.unit:1/16,a=(e*4+n)*u;for(let e=0;e<u;e++,a++)m=m+l[a]+l[a+f]*256&65535,t[e*4+n]=r.toHalfFloat((m>32767?m-65536:m)*i)}let a=new i(t,c.n,c.n,c.n);a.format=n,a.type=o,a.minFilter=a.magFilter=d,a.wrapS=a.wrapT=a.wrapR=y,a.needsUpdate=!0,p.push(a),await new Promise(e=>setTimeout(e))}return{meta:c,tex:p}}function M(e,t){let n=c.smoothstep(e,500,3e3);return t.setRGB(1*n,.42*n*n,.1*n*n*n)}var N=class{constructor(n){this.scene=new e,this.scene.background=new u(`#000003`),this.bloom=.32,this.playing=!0,this.s=0,this.speed=1,this.slice=!1,this.expand=!1,this.state=`loading`;let r=(n===`low`?46:n===`medium`?60:74)**3;this.count=r;let i=new Uint16Array(r*3),o=7;for(let e=0;e<i.length;e++)i[e]=(o=Math.imul(o,1664525)+1013904223>>>0)>>>16;let c=new s;c.setAttribute(`position`,new v(i,3,!0)),this.mat=new f({transparent:!0,depthWrite:!1,depthTest:!1,blending:2,uniforms:{u0:{value:null},u1:{value:null},u2:{value:null},u3:{value:null},uW:{value:new g},uN:{value:48},uPx:{value:1},uGain:{value:1},uStars:{value:0},uSlice:{value:0},uZ:{value:0},uHot:{value:new u}},vertexShader:b+`
+precision highp sampler3D;
+uniform sampler3D u0, u1, u2, u3; uniform vec4 uW; uniform float uN, uPx, uGain, uStars, uSlice, uZ; uniform vec3 uHot;
+varying vec3 vC;
+void main(){
+vec3 c = position + 0.5 / uN;
+vec4 d = textureLod(u0, c, 0.0) * uW.x + textureLod(u1, c, 0.0) * uW.y + textureLod(u2, c, 0.0) * uW.z + textureLod(u3, c, 0.0) * uW.w;
+vec3 p = fract(position + d.xyz) - 0.5;
+float rho = d.w;
+vec4 mv = modelViewMatrix * vec4(p * ${T.toFixed(1)}, 1.0);
+float x = clamp((rho + 2.5) / 9.5, 0.0, 1.0);
+vec3 col = mix(vec3(0.10, 0.12, 0.52), vec3(0.52, 0.16, 0.72), smoothstep(0.12, 0.42, x));
+col = mix(col, vec3(1.0, 0.42, 0.20), smoothstep(0.38, 0.66, x));
+col = mix(col, vec3(1.0, 0.74, 0.42), smoothstep(0.62, 0.95, x));
+float a = mix(0.10, 0.42, smoothstep(0.1, 0.5, x)) * mix(1.0, 0.3, smoothstep(0.55, 1.0, x));
+col += vec3(1.0, 0.75, 0.45) * uStars * smoothstep(0.55, 0.85, x) * 0.7;
+a *= mix(1.0, (1.0 - smoothstep(0.09, 0.115, abs(p.z - uZ))) * 5.0, uSlice);
+vC = (col * (1.0 - 0.9 * uHot.r) + uHot * 0.1) * a * uGain;
+float px = uPx * 95.0 / max(-mv.z, 1.0);
+vC *= smoothstep(2.0, 14.0, -mv.z) * pow(min(px, 1.0), 1.5);
+gl_PointSize = clamp(px, 1.0, 5.0) * mix(1.0, 1.35, smoothstep(0.6, 0.95, x));
+gl_Position = projectionMatrix * mv;
+if (max(vC.r, vC.b) < 0.002) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+`+x+`}`,fragmentShader:C+`
+varying vec3 vC;
+void main(){
+vec2 d = gl_PointCoord - 0.5;
+float r2 = dot(d, d) * 4.0;
+if (r2 > 1.0) discard;
+gl_FragColor = vec4(vC * (1.0 - r2), 1.0);
+`+S+`}`}),this.root=new a,this.points=new p(c,this.mat),this.points.frustumCulled=!1,this.points.visible=!1,this.root.add(this.points),this.edges=new _(new t(new h(T,T,T)),new l({color:8362968,transparent:!0,opacity:.22,depthWrite:!1})),this.root.add(this.edges),this.scene.add(this.root),this.hot=new u,this.ready=j().then(e=>(this.data=e,this.state=e?`ready`:`missing`,e&&(this.mat.uniforms.uN.value=e.meta.n,this.points.visible=!0),e),e=>(console.info(`[structure]`,e&&e.message),this.state=`missing`,null))}enter(e,t){this.cam=e,this.controls=t,t.enabled=!0,t.minDistance=8,t.maxDistance=420,t.target.set(0,0,0),e.up.set(0,1,0),e.fov=45,e.near=.1,e.updateProjectionMatrix(),this.frame()}leave(){this.cam.near=.001,this.cam.updateProjectionMatrix(),this.controls.minDistance=0,this.controls.maxDistance=1/0}frame(){let e=Math.max(1,window.innerHeight/window.innerWidth*1.15),t=(this.slice?150:178)*e,n=this.slice?new m(0,0,1):new m(.62,.42,1).normalize();this.cam.position.copy(n.multiplyScalar(t)),this.controls.target.set(0,0,0),this.controls.update()}setSlice(e){this.slice=e,this.frame()}aAt(e){return E+.9990825688073395*e**1.5}sAt(e){return((e-E)/.9990825688073395)**(1/1.5)}get a(){return this.aAt(this.s)}growth(e){let t=D/e**3+O,n=D/e**3/t,r=O/t,i=(e,t)=>2.5*e/(e**(4/7)-t+(1+e/2)*(1+t/70));return e*i(n,r)/i(D,O)}blend(){let{D:e}=this.data.meta,{tex:t}=this.data,n=this.growth(this.a),r=this.mat.uniforms,i=e.length,a=[0,0,0,0],o=0;if(n<=e[0])a[1]=n/e[0];else{for(;o<i-2&&n>e[o+1];)o++;let t=e[o+1]-e[o],r=Math.min((n-e[o])/t,1),s=r*r,c=s*r,l=2*c-3*s+1,u=c-2*s+r,d=1-l,f=c-s;if(a[1]=l,a[2]=d,o>0){let n=u*t/(e[o+1]-e[o-1]);a[0]-=n,a[2]+=n}else a[1]-=u,a[2]+=u;if(o<i-2){let n=f*t/(e[o+2]-e[o]);a[1]-=n,a[3]+=n}else a[1]-=f,a[2]+=f}r.u0.value=t[Math.max(o-1,0)],r.u1.value=t[o],r.u2.value=t[Math.min(o+1,i-1)],r.u3.value=t[Math.min(o+2,i-1)],r.uW.value.fromArray(a)}update(e,t,n,r,i=.016){i=Math.min(i,.1),this.playing&&this.state===`ready`&&(this.s=Math.min(1,this.s+i/30*this.speed),this.s>=1&&(this.playing=!1));let a=this.a,o=2.7255/a,s=this.mat.uniforms;M(o,this.hot),this.scene.background.setRGB(this.hot.r*.42,this.hot.g*.42,4e-4+this.hot.b*.42),this.data&&this.blend(),s.uHot.value.copy(this.hot);let l=c.smoothstep;s.uGain.value=c.lerp(c.lerp(4.2,2.6,l(a,.05,.25)),.85,l(a,.22,.75))*2.6*Math.cbrt(23e4/this.count)**2,s.uStars.value=c.smoothstep(a,.05,.3),s.uSlice.value=+!!this.slice,s.uZ.value=.38*Math.sin(t*.05);let u=this.expand?Math.max(a,.004):1;this.root.scale.setScalar(u),s.uPx.value=window.innerHeight/720*u}};export{E as A_START,N as StructureLab,A as ageOf};
