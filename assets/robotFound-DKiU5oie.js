@@ -1,0 +1,1 @@
+import{c as e,i as t,t as n}from"./designs-DK2wpc_v.js";import{a as r,i,t as a}from"./robotParts-L0OvT9NC.js";var o=(o,s,c,l)=>({kicker:c?`Bé tìm thấy một mảnh!`:`Tìm thấy một mảnh`,title:(n.find(e=>e.id===s.d.design)||n[0]).names[o]||(e[o]||t[o]).name,text:i[o][c?2:1],art:r(o,s.d.design),button:c?`Lắp vào robot`:`Tới Xưởng robot`,say:a,go:l});export{o as foundCard};

@@ -1,0 +1,1 @@
+var e=`manifest.json?v=2`;export{e as t};

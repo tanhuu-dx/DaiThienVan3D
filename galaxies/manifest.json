@@ -1,0 +1,16 @@
+{
+ "near": {
+  "file": "near.bin",
+  "count": 43483,
+  "source": "2MASS Redshift Survey — Huchra et al. 2012, ApJS 199, 26"
+ },
+ "deep": {
+  "file": "deep.bin",
+  "count": 153381,
+  "unit": 322.0,
+  "source": "SDSS DR18 (SpecObj, 1/17 số thiên hà)"
+ },
+ "via": "github.com/chrisjz/universe (MIT)",
+ "h0": 70.0,
+ "omegaM": 0.3
+}

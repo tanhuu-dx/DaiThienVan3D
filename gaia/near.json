@@ -1,0 +1,10 @@
+{
+ "credit": "ESA/Gaia/DPAC; AT-HYG (D. Nash, CC BY-SA 4.0)",
+ "release": "gaiadr3",
+ "starter": true,
+ "source": "AT-HYG v3.2 (HYGLike) — astronexus/HYG-Database, CC BY-SA 4.0; khoảng cách, chuyển động: Gaia DR3 (ESA/Gaia/DPAC)",
+ "built": "2026-12-13",
+ "count": 77498,
+ "layout": "float32 little-endian × 8: x,y,z (ly, galactic, Sun at origin), vx,vy,vz (km/s galactic), bp_rp (from B-V), V mag",
+ "max_dist_ly": 1099.9887101832858
+}

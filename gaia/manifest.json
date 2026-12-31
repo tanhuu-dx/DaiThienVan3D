@@ -1,0 +1,33 @@
+{
+ "credit": "ESA/Gaia/DPAC (Gaia DR3) qua danh mục AT-HYG v3.2 (David Nash, astronexus.com, CC BY-SA 4.0)",
+ "release": "gaiadr3",
+ "starter": true,
+ "source": "AT-HYG v3.2 (HYGLike) — astronexus/HYG-Database, CC BY-SA 4.0; khoảng cách, chuyển động: Gaia DR3 (ESA/Gaia/DPAC)",
+ "script": "scripts/prepare-gaia-starter.py",
+ "note": "Gói khởi đầu: sao sáng ≲ cấp 9. Chạy scripts/prepare-gaia.py trên máy có mạng để thay bằng dữ liệu Gaia đầy đủ.",
+ "parts": {
+  "near": {
+   "queried": "2026-12-13",
+   "release": "gaiadr3",
+   "count": 77498,
+   "rule": "dist_src Gaia, < 1100 ly"
+  },
+  "ob": {
+   "queried": "2026-12-13",
+   "release": "gaiadr3",
+   "count": 10601,
+   "rule": "spect O*, B*, dist Gaia < 12 000 ly"
+  },
+  "cepheids": {
+   "queried": "2026-12-13",
+   "release": "gaiadr3",
+   "count": 65,
+   "rule": "danh sách GCVS + loại phổ"
+  },
+  "sky": {
+   "queried": "2026-12-13",
+   "release": "gaiadr3",
+   "rule": "điểm sao AT-HYG + quầng mật độ"
+  }
+ }
+}
